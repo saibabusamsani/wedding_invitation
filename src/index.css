@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { --tree-w: clamp(44px, 11vw, 120px); } /* keep in sync with treeWidth() in Decorations.jsx */
+  html, body { @apply bg-maroon-dark; }
+  body { @apply font-garamond font-medium text-[19px] leading-relaxed text-maroon overflow-x-hidden; }
+}
+
+@layer components {
+  /* Animated gold text used for headings and names */
+  .gold-text {
+    @apply bg-clip-text text-transparent animate-shine;
+    background-image: linear-gradient(100deg, #6d0f1c 30%, #e0a81c 50%, #6d0f1c 70%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+  }
+}
+
+/* gentle sway for banana-tree leaves */
+.sway { transform-box: view-box; animation: treeSway 6s ease-in-out infinite alternate; }
+@keyframes treeSway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.8deg); } }
+
+/* hanging garland strands in the header swing slightly */
+.strand-sway { transform-origin: 50% 0; animation: strandSway 5s ease-in-out infinite alternate; will-change: transform; }
+@keyframes strandSway { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
