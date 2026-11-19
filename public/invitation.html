@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venkatesh &amp; Naga Mounika – Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Noto+Serif+Telugu:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf4e6;--ink:#4a1420;--gold:#a97a1f;--mar:#6b0f1f;--card:#fffaf0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d0a0f;--ink:#f3e4c4;--gold:#d9ac4a;--mar:#8a1a2e;--card:#2a0f16}}
+:root[data-theme="dark"]{--bg:#1d0a0f;--ink:#f3e4c4;--gold:#d9ac4a;--mar:#8a1a2e;--card:#2a0f16}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:20px}
+body.lock{overflow:hidden}
+section{padding:72px 20px;text-align:center;max-width:980px;margin:auto}
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--gold)}
+.eyebrow{letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+h1{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(54px,12vw,120px);margin:.2em 0;color:var(--mar)}
+h1 i{font-size:.6em;color:var(--gold)}
+h2{font-family:"Great Vibes",cursive;font-weight:400;font-size:52px;color:var(--mar);margin:0 0 24px}
+#cd{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+#cd div{border:1px solid var(--gold);padding:12px 18px;min-width:70px;background:var(--card)}
+#cd b{display:block;font-size:34px;color:var(--mar)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.grid div{border:1px solid var(--gold);background:var(--card);padding:26px 16px;outline:1px solid var(--gold);outline-offset:-8px}
+.grid h3{margin:0 0 6px;color:var(--mar);font-size:26px}
+footer{padding:40px 20px;text-align:center;color:var(--gold);border-top:1px solid var(--gold)}
+#stage{position:fixed;inset:0;z-index:10}
+#bd{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#5a0d1d 0%,#2a0610 60%,#14030a 100%)}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#hint{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));text-align:center;color:#f3dfa6;letter-spacing:.18em;text-transform:uppercase;font-size:13px;pointer-events:none;transition:opacity .6s;padding:0 16px;text-shadow:0 0 10px #ffd66b}
+#hint:after{content:"⌄";display:block;font: bold 42px/30px sans-serif;color:#ffe08a;animation:downGlow 1.15s ease-in-out infinite;text-shadow:0 0 8px #ffd34d,0 0 20px #ffb000}
+@keyframes downGlow{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(10px);opacity:1}}
+
+#musicToggle{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:16px;z-index:30;background:rgba(35,5,14,.82);color:#fff3d2;border:1px solid var(--gold);border-radius:999px;padding:10px 15px;font:600 15px "Cormorant Garamond",serif;cursor:pointer;backdrop-filter:blur(8px)}
+#musicToggle:focus-visible{outline:2px solid #ffe08a;outline-offset:3px}
+#rp{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:none;background:var(--mar);color:#fff3d2;border:1px solid var(--gold);padding:10px 16px;font:700 16px "Cormorant Garamond",serif;cursor:pointer}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}.reveal.visible{opacity:1;transform:none}
+.map-wrap{max-width:900px;margin:28px auto 0;border:1px solid var(--gold);padding:8px;background:var(--card);box-shadow:0 14px 40px #4a142022;border-radius:16px;overflow:hidden}.map-wrap iframe{width:100%;height:360px;border:0;border-radius:10px}
+.scroll-note{font-size:14px;letter-spacing:.16em;color:var(--gold)}
+</style></head><body class="lock">
+<main id="site">
+<section class="hero reveal"><p class="eyebrow">॥ శ్రీ వేంకటేశ్వర ప్రసన్న ॥</p><h1><span id="g"></span> <i>&amp;</i> <span id="b"></span></h1><p id="dt"></p><div id="cd"></div></section>
+<p class="scroll-note">✦ SCROLL DOWN FOR WEDDING DETAILS ✦</p>
+<section class="reveal"><h2>Wedding Celebrations</h2><div class="grid">
+<div><h3>విందు · Vindu (Lunch)</h3><p>Thursday, 10 December 2026<br>11:00 AM</p></div>
+<div><h3>సుముహూర్తము · Suhurtham</h3><p>Thursday, 10 December 2026<br>8:34 PM</p></div></div></section>
+<section class="reveal"><h2>Venue</h2><p id="vn"></p><p>With joy and blessings, the families look forward to celebrating with you.</p><div class="map-wrap"><iframe id="venueMap" title="Wedding venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Bridegroom%27s%20Residence%2C%20Guddigudem%2C%20Gopalapuram%2C%20Andhra%20Pradesh&output=embed"></iframe></div><p><a href="https://www.google.com/maps/search/?api=1&query=Bridegroom%27s%20Residence%2C%20Guddigudem%2C%20Gopalapuram%2C%20Andhra%20Pradesh" target="_blank" rel="noopener">Open location in Google Maps ↗</a></p></section>
+<footer>With love &amp; blessings · Samsani &amp; Jakku families</footer>
+</main>
+<audio id="weddingMusic" src="/assets/music/wedding.mp3" loop preload="auto"></audio>
+<button id="musicToggle" type="button" aria-label="Play wedding music" aria-pressed="false">♫ Play music</button>
+<div id="stage"><div id="bd"></div><canvas id="cv"></canvas><div id="hint">Swipe down to open &nbsp;·&nbsp; or pull both tassels<br><small style="opacity:.7;letter-spacing:.1em">best viewed in landscape on phones</small></div></div>
+<button id="rp">↺ Replay invitation</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="/wedding-config.js"></script>
+<script>
+(()=>{
+const COVER="/assets/cover.jpg";
+const CFG=window.WEDDING_CONFIG;
+const $=i=>document.getElementById(i);
+if($("venueMap"))$("venueMap").src="https://www.google.com/maps?q="+encodeURIComponent(CFG.mapQuery)+"&output=embed";
+const revealObserver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+$("g").textContent=CFG.groom;$("b").textContent=CFG.bride;$("dt").textContent=CFG.dateText+" · "+CFG.venue;$("vn").textContent=CFG.venueFull;
+function tick(){const d=CFG.date-Date.now();if(d<0){$("cd").textContent="The celebrations are underway";return}
+const v=[["Days",d/864e5],["Hours",d/36e5%24],["Mins",d/6e4%60],["Secs",d/1e3%60]];
+$("cd").innerHTML=v.map(a=>"<div><b>"+Math.floor(a[1])+"</b>"+a[0]+"</div>").join("")}
+tick();setInterval(tick,1000);
+
+const V3=THREE.Vector3,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+let state="CLOSED",pinned=true,auto=null;
+const hint=$("hint"),en=$("en"),rp=$("rp"),cv=$("cv");
+const music=$("weddingMusic"),musicToggle=$("musicToggle");
+let musicStarted=false;
+function updateMusicButton(){const playing=!music.paused;musicToggle.textContent=playing?"♫ Music on · Pause":"♫ Play music";musicToggle.setAttribute("aria-label",playing?"Pause wedding music":"Play wedding music");musicToggle.setAttribute("aria-pressed",String(playing))}
+async function startMusic(){if(musicStarted)return;musicStarted=true;try{await music.play()}catch(e){musicStarted=false}updateMusicButton()}
+musicToggle.addEventListener("click",async e=>{e.stopPropagation();if(music.paused){musicStarted=true;try{await music.play()}catch(err){musicStarted=false}}else{music.pause()}updateMusicButton()});
+["pointerdown","touchstart","keydown","wheel"].forEach(type=>window.addEventListener(type,startMusic,{once:true,passive:true}));
+music.addEventListener("play",updateMusicButton);music.addEventListener("pause",updateMusicButton);
+const go=s=>{state=s};
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){$("stage").style.display="none";document.body.classList.remove("lock");return}
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,100);
+scene.add(new THREE.HemisphereLight(0xfff1d6,0x4a1420,.75));
+const dl=new THREE.DirectionalLight(0xfff0d0,.9);dl.position.set(3,6,9);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);
+Object.assign(dl.shadow.camera,{left:-10,right:10,top:12,bottom:-10,near:1,far:30});scene.add(dl);
+const sh=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:.35}));sh.position.z=-.5;sh.receiveShadow=true;scene.add(sh);
+
+const fit=(w,h)=>{const t=Math.tan(19*Math.PI/180);return Math.max(h/2/t,w/2/(t*cam.aspect))*1.04};
+const FC=()=>({y:0,z:fit(6.4,4.4)}),FO=()=>({y:2,z:fit(12.4,8.4)});
+function resize(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
+const f=state==="FULLY_OPEN"?FO():(state==="CLOSED"||state==="THREAD_PULLING")?FC():null;if(f){cam.position.set(0,f.y,f.z)}}
+const TEL='"Noto Serif Telugu","Cormorant Garamond",serif',SER='"Cormorant Garamond",Georgia,serif',SCR='"Great Vibes","Brush Script MT",cursive',GD="#d9ad4b",MR="#6b0f1f",GS="rgba(122,84,16,.9)";
+function lotus(x,cx,cy,r,n,f,s){x.save();x.translate(cx,cy);for(let k=0;k<n;k++){x.save();x.rotate(k*2*Math.PI/n);x.beginPath();x.moveTo(0,0);x.bezierCurveTo(r*.35,-r*.3,r*.3,-r*.8,0,-r);x.bezierCurveTo(-r*.3,-r*.8,-r*.35,-r*.3,0,0);x.fillStyle=f;x.fill();x.strokeStyle=s;x.lineWidth=2;x.stroke();x.restore()}x.restore()}
+function M(x,cx,cy,r,a,b){lotus(x,cx,cy,r,16,a,b);lotus(x,cx,cy,r*.72,12,b,a);lotus(x,cx,cy,r*.45,8,a,b);x.beginPath();x.arc(cx,cy,r*.12,0,7);x.fillStyle=b;x.fill()}
+function paper(x,c1,c2){const W=x.canvas.width,H=x.canvas.height,g=x.createRadialGradient(W/2,H/2,50,W/2,H/2,H*.7);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.fillRect(0,0,W,H);for(let i=0;i<5000;i++){x.fillStyle=Math.random()<.5?"rgba(255,255,255,.05)":"rgba(0,0,0,.05)";x.fillRect(Math.random()*W,Math.random()*H,2,2)}}
+function fr(x,c){const W=x.canvas.width,H=x.canvas.height;x.strokeStyle=c;[[26,6],[46,2],[60,3]].forEach(a=>{x.lineWidth=a[1];x.strokeRect(a[0],a[0],W-2*a[0],H-2*a[0])});[[80,80],[W-80,80],[80,H-80],[W-80,H-80]].forEach(a=>lotus(x,a[0],a[1],44,8,c,GS))}
+function T(x,s,y,sz,f,c,sh){x.save();x.font=sz+"px "+f;x.textAlign="center";x.fillStyle=c;if(sh){x.shadowColor="rgba(0,0,0,.5)";x.shadowBlur=6;x.shadowOffsetY=3}x.fillText(s,x.canvas.width/2,y);x.restore()}
+function P(x,s,y,sz,lh,c,mw){x.font=sz+"px "+SER;x.fillStyle=c;x.textAlign="center";let l="",W=x.canvas.width;for(const w of s.split(" ")){const t=l?l+" "+w:w;if(x.measureText(t).width>mw&&l){x.fillText(l,W/2,y);y+=lh;l=w}else l=t}x.fillText(l,W/2,y);return y+lh}
+function D(x,y,c){const W=x.canvas.width;x.strokeStyle=c;x.lineWidth=2;x.beginPath();x.moveTo(W*.2,y);x.lineTo(W*.44,y);x.moveTo(W*.56,y);x.lineTo(W*.8,y);x.stroke();lotus(x,W/2,y+14,26,8,c,GS)}
+function mk(w,fn,flip){const c=document.createElement("canvas");c.width=w;c.height=1024;const x=c.getContext("2d");if(flip){x.translate(w,1024);x.rotate(Math.PI)}fn(x);const t=new THREE.CanvasTexture(c);t.anisotropy=8;return t}
+function build(){
+const IV=x=>{paper(x,"#fbf2dc","#ecdcb2");fr(x,"#b8892b")};
+const tCover=new THREE.MeshBasicMaterial({map:(()=>{const t=new THREE.TextureLoader().load(COVER);t.anisotropy=8;return t})()});
+const tGate=mk(1536,x=>{paper(x,"#fbf2dc","#e9d6a4");fr(x,GD);x.strokeStyle=GD;x.lineWidth=4;x.beginPath();x.moveTo(768,60);x.lineTo(768,964);x.stroke();M(x,768,512,300,GD,"#8a1a2e");M(x,768,512,140,"#8a1a2e",GD)});
+const tBase=mk(1536,x=>{IV(x);T(x,"ॐ",140,90,SER,MR);T(x,"శ్రీ వేంకటేశ్వర ప్రసన్న",205,40,TEL,MR);D(x,240,GD);T(x,CFG.groom,380,130,SCR,"#7a1224");T(x,"weds",450,48,SER,GD);T(x,CFG.bride,580,130,SCR,"#7a1224");D(x,640,GD);T(x,"THURSDAY",730,36,SER,MR);T(x,"10 DECEMBER 2026",810,58,SER,MR);T(x,CFG.time,890,42,SER,MR)});
+const tIn=mk(1536,x=>{IV(x);T(x,"WEDDING CEREMONY",170,60,SER,MR);D(x,215,GD);T(x,CFG.dateText,330,56,SER,MR);T(x,CFG.time,410,48,SER,MR);P(x,"Vindu (Lunch) · 11:00 AM",490,40,48,MR,900);D(x,580,GD);T(x,"VENUE",670,36,SER,"#a97a1f");P(x,CFG.venueFull,740,44,56,MR,1100);T(x,"Your presence will make our day complete",900,38,SER,MR)},true);
+const tL=mk(768,x=>{IV(x);T(x,"Blessings",190,90,SCR,"#7a1224");D(x,245,GD);P(x,"May the Almighty bless this sacred union with love, harmony and lifelong joy. With the grace of our elders and the blessings of Lord Ganesha, we begin a new chapter together.",340,34,48,MR,540);D(x,640,GD);T(x,"PATERNAL GRANDPARENTS",700,26,SER,"#a97a1f");P(x,"Late Samsani Narasimha Murthy & Late Samsani Veeramma",738,28,36,MR,640);T(x,"MATERNAL GRANDPARENTS",830,26,SER,"#a97a1f");P(x,"Sri Jakku Subba Rao & Smt. Jakku Parvathi",868,28,36,MR,640);T(x,"AUNT & UNCLE",950,26,SER,"#a97a1f");P(x,"Sri Aasuboyina Annavaram & Smt. Satyavathi",985,26,34,MR,640)});
+const tR=mk(768,x=>{IV(x);T(x,"With Joyful Hearts",190,70,SCR,"#7a1224");D(x,245,GD);let y=P(x,"Together with our families, we cordially invite you to bless the couple at their wedding.",340,34,48,MR,540);y=P(x,"Venkatesh, B.Tech, S/o",y+24,28,38,MR,540);y=P(x,CFG.fam1,y-6,32,42,"#7a1224",540);y=P(x,"&",y,30,40,MR,540);y=P(x,"Naga Mounika, B.Sc, D/o",y,28,38,MR,540);y=P(x,CFG.fam2,y-6,32,42,"#7a1224",540);D(x,y+20,GD);T(x,"WITH BEST COMPLIMENTS FROM",y+84,24,SER,"#a97a1f");P(x,"Samsani Naresh (B.Tech) & Samsani Anjili (D.Ed, B.Sc)",y+120,26,34,MR,600);P(x,"Samsani Sai Babu (B.Tech)",y+190,26,34,MR,600)});
+const edge=new THREE.MeshStandardMaterial({color:"#e3d09a",roughness:.9}),mat=t=>new THREE.MeshStandardMaterial({map:t,roughness:.75,metalness:.05});
+const W=6,H=4,TH=.03;
+function panel(w,h,front,back,ox,oy){const g=new THREE.BoxGeometry(w,h,TH);g.translate(ox,oy,0);const mt=t=>t.isMaterial?t:mat(t),m=new THREE.Mesh(g,[edge,edge,edge,edge,mt(front),mt(back)]);m.castShadow=m.receiveShadow=true;return m}
+card=new THREE.Group();scene.add(card);
+card.add(panel(W,H,tBase,tBase,0,0));
+const half=t=>{const c=tGate.clone();c.needsUpdate=true;c.repeat.set(.5,1);c.offset.set(t,0);return c};
+dL=new THREE.Group();dL.position.set(-3,0,.04);dL.add(panel(3,H,half(0),tL,1.5,0));
+dR=new THREE.Group();dR.position.set(3,0,.04);dR.add(panel(3,H,half(.5),tR,-1.5,0));
+cover=new THREE.Group();cover.position.set(0,2,.08);cover.add(panel(W,H,tCover,tIn,0,-2));
+card.add(dL,dR,cover);
+const gm=new THREE.MeshStandardMaterial({color:"#d9ad4b",metalness:.7,roughness:.3});
+rings=[-1,1].map(s=>{const r=new THREE.Mesh(new THREE.TorusGeometry(.07,.02,8,16),gm);r.position.set(0,-2.656,.03);r.visible=false;cover.add(r);return r});
+threads=[-1,1].map((s,i)=>mkT(s,i));
+resize();const f=FC();cam.position.set(0,f.y,f.z)}
+let card,dL,dR,cover,rings,threads;
+const N=12,SEG=.09,LT=N*SEG,tm=[];
+function mkT(s,i){const silk=new THREE.MeshStandardMaterial({color:"#e0a92a",roughness:.45,metalness:.25,transparent:true}),red=new THREE.MeshStandardMaterial({color:"#e6b32e",roughness:.5,transparent:true});tm.push(silk,red);
+const mesh=new THREE.Mesh(new THREE.BufferGeometry(),silk);mesh.castShadow=true;mesh.frustumCulled=false;scene.add(mesh);
+const tail=new THREE.Group(),b=new THREE.Mesh(new THREE.SphereGeometry(.08,16,12),silk),c=new THREE.Mesh(new THREE.CylinderGeometry(.07,.15,.45,16),red);c.position.y=-.28;tail.add(b,c);scene.add(tail);
+const t={s,i,mesh,tail,pts:[],prev:[],done:false,drag:false,target:new V3,p:0,a:new V3};init(t);return t}
+function init(t){t.pts=[];t.prev=[];for(let k=0;k<=N;k++){const p=new V3(t.s*.5*k/N,-.66-.44*k/N,.12);t.pts.push(p);t.prev.push(p.clone())}t.done=false;t.rel=false;t.drag=false;t.p=0;t.mesh.visible=t.tail.visible=true}
+function step(t){rings[t.i].getWorldPosition(t.a);const P=t.pts,Q=t.prev;
+for(let k=0;k<=N;k++){const p=P[k];if(k===0&&pinned){p.copy(t.a);Q[0].copy(t.a);continue}if(k===N&&t.drag){p.copy(t.target);Q[N].copy(t.target);continue}
+const v=p.clone().sub(Q[k]).multiplyScalar(.985);Q[k].copy(p);p.add(v);p.y-=.0035;p.z+=(.12-p.z)*.05}
+if(!t.drag&&!t.rel){const h=t.done?new V3(t.a.x+t.s*.85*LT,t.a.y-.2*LT,.12):new V3(t.s*.5,-1.1,.12);P[N].lerp(h,.18)}
+for(let it=0;it<10;it++)for(let k=0;k<N;k++){const a=P[k],b=P[k+1],d=b.clone().sub(a),l=d.length()||1e-4,df=(l-SEG)/l,fa=k===0&&pinned,fb=k+1===N&&t.drag,wa=fa?0:fb?1:.5,wb=fb?0:fa?1:.5;a.addScaledVector(d,df*wa);b.addScaledVector(d,-df*wb)}
+const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P.map(p=>p.clone())),24,.045,8,false);t.mesh.geometry.dispose();t.mesh.geometry=g;t.tail.position.copy(P[N]);
+const raw=cl((Math.abs(P[N].x-t.a.x)-.5)/.6);t.p+=((t.done?1:raw)-t.p)*.25}
+const ray=new THREE.Raycaster(),pl=new THREE.Plane(new V3(0,0,1),-.12),pt=new V3,nd=new THREE.Vector2(),drags=new Map();
+function wp(e){nd.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(nd,cam);return ray.ray.intersectPlane(pl,pt)}
+cv.addEventListener("pointerdown",e=>{if(state!=="CLOSED"&&state!=="THREAD_PULLING")return;const w=wp(e);if(!w)return;let best=null,bd=.9;threads.forEach(t=>{if(t.drag)return;const d=t.pts[N].distanceTo(w);if(d<bd){bd=d;best=t}});if(!best)return;
+best.drag=true;best.done=false;best.target.copy(w);drags.set(e.pointerId,best);cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing";go("THREAD_PULLING");hint.style.opacity=0;e.preventDefault()});
+cv.addEventListener("pointermove",e=>{const t=drags.get(e.pointerId);if(!t)return;const w=wp(e);if(!w)return;const v=w.clone().sub(t.a);if(v.length()>LT*1.06)v.setLength(LT*1.06);t.target.copy(t.a).add(v);t.target.z=.12;e.preventDefault()});
+const up=e=>{const t=drags.get(e.pointerId);if(!t)return;t.drag=false;if(t.p>.8)t.done=true;drags.delete(e.pointerId);cv.style.cursor="grab";
+if(threads[0].done&&threads[1].done&&state==="THREAD_PULLING")run();else if(!drags.size&&state==="THREAD_PULLING"){go("CLOSED")}};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function run(){if(state!=="THREAD_PULLING"&&state!=="CLOSED")return;go("THREAD_RELEASED");hint.style.opacity=0;
+const tl=gsap.timeline();
+tl.call(()=>threads.forEach(t=>{t.done=false;t.rel=true}),null,.2).to({},{duration:.9})
+.call(()=>{go("COVER_OPENING");pinned=false})
+.to(tm,{opacity:0,duration:1.8},"<")
+.to(cover.rotation,{x:-Math.PI*.995,duration:2.4,ease:"power3.inOut"},"<")
+.call(()=>{const f=FO();gsap.to(cam.position,{y:f.y,z:f.z,duration:3.4,ease:"power2.inOut"})},null,"<.4")
+.call(()=>{go("INNER_PANELS_OPENING");threads.forEach(t=>t.mesh.visible=t.tail.visible=false)})
+.to(dL.rotation,{y:-Math.PI*.985,duration:2.1,ease:"power2.inOut"})
+.to(dR.rotation,{y:Math.PI*.985,duration:2.1,ease:"power2.inOut"},"<.15")
+.call(()=>{go("FULLY_OPEN");hint.innerHTML="Scroll down to explore the invitation details<br><small>Swipe down to continue</small>";hint.style.opacity=1})}
+function enter(){if(state!=="FULLY_OPEN")return;auto&&auto.kill();go("ENTERING_WEBSITE");
+gsap.timeline().to(cam.position,{y:0,z:.55,duration:2.8,ease:"power3.in"})
+.to($("bd"),{opacity:0,duration:1.4},1.3).to(cv,{opacity:0,duration:1.1},1.7)
+.call(()=>{go("WEBSITE_OPEN");$("stage").style.display="none";document.body.classList.remove("lock");rp.style.display="block"})}
+
+function autoOpen(){if(state!=="CLOSED"&&state!=="THREAD_PULLING")return;go("THREAD_PULLING");hint.style.opacity=0;threads.forEach(t=>{t.drag=false;t.done=true});gsap.delayedCall(1,run)}
+addEventListener("wheel",e=>{if(e.deltaY>4){if(state==="FULLY_OPEN")enter();else autoOpen()}},{passive:true});
+let ty=null;addEventListener("touchstart",e=>{ty=e.touches[0].clientY},{passive:true});
+addEventListener("touchmove",e=>{if(ty!==null&&e.touches[0].clientY-ty>25){ty=null;if(state==="FULLY_OPEN")enter();else autoOpen()}},{passive:true});
+addEventListener("keydown",e=>{if(["ArrowDown","PageDown"," "].includes(e.key)){if(state==="FULLY_OPEN")enter();else autoOpen()}});
+rp.onclick=()=>{if(state!=="WEBSITE_OPEN")return;gsap.killTweensOf([cam.position,cover.rotation,dL.rotation,dR.rotation,card.position,$("bd"),cv,tm]);
+cover.rotation.x=0;dL.rotation.y=0;dR.rotation.y=0;card.position.set(0,0,0);tm.forEach(m=>m.opacity=1);threads.forEach(init);pinned=true;
+$("stage").style.display="";gsap.set([cv,$("bd")],{opacity:1});hint.style.opacity=1;rp.style.display="none";
+scrollTo(0,0);document.body.classList.add("lock");go("CLOSED");resize()};
+addEventListener("resize",resize);
+const clk=new THREE.Clock();
+function loop(){requestAnimationFrame(loop);if(!card||state==="WEBSITE_OPEN")return;const s=clk.getElapsedTime();card.updateMatrixWorld(true);
+const pre=state==="CLOSED"||state==="THREAD_PULLING";threads.forEach(step);
+const tx=pre?(threads[1].p-threads[0].p)*.12:0,par=pre?1:.3;
+card.position.x+=(tx-card.position.x)*.1;card.position.y+=((pre?Math.sin(s*1.2)*.04:0)-card.position.y)*.08;
+card.rotation.z=-card.position.x*.15;card.rotation.y+=(mx*.2*par-card.rotation.y)*.06;card.rotation.x+=(my*.12*par-card.rotation.x)*.06;
+R.render(scene,cam)}
+Promise.race([Promise.all([document.fonts.load('700 60px "Cormorant Garamond"'),document.fonts.load('500 40px "Cormorant Garamond"'),document.fonts.load('60px "Great Vibes"'),document.fonts.load('600 40px "Noto Serif Telugu"','శ్రీ')]),new Promise(r=>setTimeout(r,2500))]).then(()=>{build();loop()});
+})();
+</script></body></html>
