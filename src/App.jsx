@@ -60,10 +60,10 @@ export default function App() {
     EV.forEach((e) => addEventListener(e, mark, { passive: true }));
     addEventListener('scroll', upd, { passive: true }); scrollTo(0, 0); upd();
     const q = (s) => hud.current.querySelector(s), intro = q('.intro'), hint = q('.scrollhint'), top = q('.top'), cap = q('.cap'), title = q('.cap h3'), dots = [...hud.current.querySelectorAll('.dots button')];
-    let id, last = -1; const t0 = performance.now();
+    let id, last = -1, gone = false; const t0 = performance.now();
     const loop = (t) => {
       l.raf(t); { const now = performance.now(); if (S.p > T.orbit[0] - .005 && S.p < T.fade[0] - .01 && !S.holding && S.sel < 0 && now - S.user > 2200 && now - S.last > 1200) { if (now - S.advAt > 2000) { S.advAt = now; adv(); } } else S.advAt = now; }
-      if (ld.current && (S.ready || t0 + 6000 < performance.now())) ld.current.classList.add('gone'); const p = S.p, io = 1 - ss(p, .02, .09), mid = ss(p, .3, .4);
+      { const age = performance.now() - t0; if (!gone && ld.current && age >= 2000 && (S.ready || age >= 6000)) { gone = true; ld.current.classList.add('gone'); document.body.classList.remove('locked'); S.user = S.last = performance.now(); } } const p = S.p, io = 1 - ss(p, .02, .09), mid = ss(p, .3, .4);
       intro.style.opacity = hint.style.opacity = io; intro.style.transform = `translateY(${-p * 300}px)`; top.style.opacity = cap.style.opacity = mid;
       cw.current.style.opacity = 1 - 0.72 * ss(p, T.fade[0], 1);
       if (S.active !== last) { last = S.active; title.textContent = CARDS[last].title; dots.forEach((d, i) => d.classList.toggle('on', i === last)); }
@@ -74,6 +74,7 @@ export default function App() {
   }, []);
 
 
+  useEffect(() => { document.body.classList.add('locked'); return () => document.body.classList.remove('locked'); }, []); // page is held on the splash for 2 seconds, then it fades out by itself
   const close = () => { S.sel = -1; setSel(null); document.body.classList.remove('locked'); S.user = S.last = performance.now(); };
   useEffect(() => { const k = (e) => e.key === 'Escape' && sel != null && close(); addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [sel]);
   const play = (on) => {
@@ -90,7 +91,7 @@ export default function App() {
   return (
     <>
       <div className="canvas-wrap" ref={cw}>
-        <Canvas dpr={lite ? 1 : [1, 1.5]} camera={{ fov: 36, position: [0, 0, 9.6], near: 0.1, far: 60 }} gl={{ antialias: LOW, powerPreference: 'high-performance' }}>
+        <Canvas dpr={[1.5, 2]} camera={{ fov: 36, position: [0, 0, 9.6], near: 0.1, far: 60 }} gl={{ antialias: true, powerPreference: 'high-performance' }}>
           <PerformanceMonitor onDecline={() => setLite(true)} />
           <Suspense fallback={null}><Scene lite={lite} /></Suspense>
         </Canvas>
@@ -109,7 +110,9 @@ export default function App() {
         </div>
       </div>
       <audio ref={audio} src="/assets/music/wedding.mp3" loop preload="auto" />
-      <button className="music" onClick={() => play(!music)} aria-pressed={music}>{music ? '♫ Music on' : '♫ Music off'}</button>
+      <button className="music" onClick={() => play(!(music && !audio.current.paused))} aria-pressed={music} aria-label={music ? 'Mute music' : 'Play music'}>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9.5v5h3.6L13 19V5L7.6 9.5H4z" fill="currentColor" />{music ? <><path d="M16.2 9a4.2 4.2 0 010 6" /><path d="M18.8 6.3a8 8 0 010 11.4" /></> : <path d="M16.5 9.5l5 5M21.5 9.5l-5 5" />}</svg>
+      </button>
       <div className="splash" ref={ld}><small style={{ letterSpacing: '.35em', color: 'var(--gold)' }}>THE WEDDING OF</small><Names /><div className="bar"><b /></div></div>
     </>
   );

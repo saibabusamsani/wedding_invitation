@@ -17,8 +17,8 @@ body.locked{overflow:hidden}
 .dots button{width:34px;height:20px;background:none;border:0;padding:0;cursor:pointer;position:relative}
 .dots button:after{content:"";position:absolute;left:4px;right:4px;top:9px;height:2px;border-radius:2px;background:rgba(246,226,168,.35);transition:.5s}
 .dots button.on:after{background:var(--gold2);box-shadow:0 0 10px var(--gold);left:0;right:0}
-.music{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:30;background:rgba(35,5,14,.7);color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:9px 16px;font:600 15px "Cormorant Garamond",serif;cursor:pointer;backdrop-filter:blur(10px);transition:opacity .6s}
-.splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#5a0d1d,#14030a 75%);transition:opacity 1.1s ease,visibility 1.1s}
+.music{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:30;width:44px;height:44px;display:grid;place-items:center;padding:0;background:rgba(35,5,14,.7);color:var(--gold2);border:1px solid var(--gold);border-radius:50%;cursor:pointer;backdrop-filter:blur(10px);transition:opacity .6s,transform .3s}.music:active{transform:scale(.92)}
+.splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#5a0d1d,#14030a 75%);transition:opacity .8s ease,visibility .8s}
 .splash.gone{opacity:0;visibility:hidden}
 .splash .names{font-size:clamp(52px,12vw,110px)}
 .bar{width:min(260px,60vw);height:2px;background:rgba(224,182,90,.25);overflow:hidden}.bar b{display:block;height:100%;background:var(--gold);transition:width .4s}
@@ -72,3 +72,7 @@ a{color:var(--gold2)}
 .scrollhint span{animation:hintGlow 2s ease-in-out infinite}
 @keyframes hintGlow{0%,100%{opacity:.7;text-shadow:0 0 6px rgba(224,182,90,.2)}50%{opacity:1;text-shadow:0 0 14px var(--gold),0 0 28px var(--gold)}}
 @media(prefers-reduced-motion:reduce){.arrows i{animation:none;opacity:.8}}
+
+.enter{margin-top:6px;display:none;background:linear-gradient(180deg,#f0cf7e,#c99a3c);color:#3a0812;border:0;border-radius:999px;padding:14px 38px;font:700 18px "Cormorant Garamond",serif;letter-spacing:.22em;cursor:pointer;box-shadow:0 8px 30px rgba(224,182,90,.35);animation:pulse 1.8s ease-in-out infinite}
+.splash.ready .bar{display:none}.splash.ready .enter{display:block}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}

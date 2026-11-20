@@ -8,8 +8,9 @@ import { CARDS, MAP_URL } from './config';
 
 const { damp, clamp, lerp, smoothstep: ss } = THREE.MathUtils;
 const CW = 1.9, CH = 2.49, CVW = 6, CVH = 4;
+const SIDE_A = .22; // opacity of the cards that are not in front (0 = invisible, 1 = solid)
 const LIFT = .45, CARD_K = .88, VY = 2.3; // LIFT raises the card circle, CARD_K shrinks the cards, VY = height of Vinayaka
-const srgb = (t) => ((t.colorSpace = THREE.SRGBColorSpace), (t.anisotropy = 8), t);
+const srgb = (t) => ((t.colorSpace = THREE.SRGBColorSpace), (t.anisotropy = 16), t);
 const canvasTex = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d')); return srgb(new THREE.CanvasTexture(c)); };
 const radial = (a, b) => canvasTex(256, 256, (x) => { const g = x.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, 256, 256); });
 
@@ -71,7 +72,10 @@ const B = { hl: half(1, -1, 3.1, .7), hr: half(1, 1, 3.1, 1.9), vu: half(0, 1, 2
 const W = 1024, H = 1340;
 const rr = (x, X, Y, w, h, r) => { x.beginPath(); x.roundRect ? x.roundRect(X, Y, w, h, r) : x.rect(X, Y, w, h); };
 function lotus(x, cx, cy, r, n, f, s) { x.save(); x.translate(cx, cy); for (let k = 0; k < n; k++) { x.save(); x.rotate(k * 2 * Math.PI / n); x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(r * .35, -r * .3, r * .3, -r * .8, 0, -r); x.bezierCurveTo(-r * .3, -r * .8, -r * .35, -r * .3, 0, 0); x.fillStyle = f; x.fill(); x.strokeStyle = s; x.lineWidth = 2; x.stroke(); x.restore(); } x.restore(); }
-function wrap(x, t, y, maxW, lh) { let r = ''; for (const s of t.split(' ')) { const n = r ? r + ' ' + s : s; if (x.measureText(n).width > maxW) { x.fillText(r, W / 2, y); y += lh; r = s; } else r = n; } x.fillText(r, W / 2, y); return y + lh; }
+function wrap(x, t, y, maxW, lh) {
+  const put = (s, yy) => { x.save(); x.lineJoin = 'round'; x.lineWidth = 10; x.strokeStyle = '#fffaf0'; x.strokeText(s, W / 2, yy); x.restore(); x.fillText(s, W / 2, yy); }; // cream halo behind every letter = highlighted, crisp text
+  let r = ''; for (const s of t.split(' ')) { const n = r ? r + ' ' + s : s; if (x.measureText(n).width > maxW) { put(r, y); y += lh; r = s; } else r = n; } put(r, y); return y + lh;
+}
 function drawMap(x, G) {
   const X = 120, Y = 470, w = 784, h = 520; let sd = 11; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   x.save(); rr(x, X, Y, w, h, 30); x.clip(); x.fillStyle = '#efe7cf'; x.fillRect(X, Y, w, h);
@@ -91,8 +95,10 @@ function drawMap(x, G) {
   rr(x, 250, 1100, 524, 90, 45); x.fillStyle = '#8a1a2e'; x.fill(); x.strokeStyle = G; x.lineWidth = 4; x.stroke();
   x.fillStyle = '#f6e2a8'; x.font = '700 38px "Cormorant Garamond"'; x.fillText('TAP FOR GOOGLE MAPS', W / 2, 1157);
 }
+const SC = 1.5; // card texture is painted at 1.5x (1536 x 2010) so the text stays sharp on retina / phone screens
 function drawCard(d) {
-  return canvasTex(W, H, (x) => {
+  return canvasTex(W * SC, H * SC, (x) => {
+    x.scale(SC, SC);
     const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#fffaf0'); g.addColorStop(.5, '#f6e9cd'); g.addColorStop(1, '#e8d2a3'); x.fillStyle = g; x.fillRect(0, 0, W, H);
     let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(120,90,40,${r() * .05})`; x.fillRect(r() * W, r() * H, 2, 2); }
     const G = x.createLinearGradient(0, 0, W, H); ['#8a6418', '#f3d98b', '#b8892b', '#fbe9a8', '#8a6418'].forEach((c, i) => G.addColorStop(i / 4, c));
@@ -106,7 +112,8 @@ function drawCard(d) {
     x.strokeStyle = G; x.lineWidth = 3; x.beginPath(); x.moveTo(220, 455); x.lineTo(W / 2 - 30, 455); x.moveTo(W / 2 + 30, 455); x.lineTo(W - 220, 455); x.stroke(); x.fillStyle = G; x.beginPath(); x.moveTo(W / 2, 438); x.lineTo(W / 2 + 16, 455); x.lineTo(W / 2, 472); x.lineTo(W / 2 - 16, 455); x.fill();
     if (d.map) drawMap(x, G);
     else {
-      let y = 585; d.lines.forEach((l) => { const sm = l.length < 4; x.font = sm ? '400 84px "Great Vibes"' : '700 50px "Cormorant Garamond"'; x.fillStyle = sm ? '#b8892b' : '#4a2a1a'; y = wrap(x, l, y, 780, 62) + (sm ? 6 : 30); });
+      x.save(); rr(x, 110, 505, W - 220, 565, 34); x.fillStyle = 'rgba(255,252,240,.8)'; x.fill(); x.strokeStyle = G; x.lineWidth = 4; x.stroke(); x.restore(); // plaque so the text stands out from the mandala
+      let y = 590; d.lines.forEach((l) => { const sm = l.length < 4; x.font = sm ? '400 92px "Great Vibes"' : '700 62px "Cormorant Garamond"'; x.fillStyle = sm ? '#8a1a2e' : '#3a0812'; y = wrap(x, l, y, 800, 72) + (sm ? 6 : 22); });
       x.fillStyle = '#8a1a2e'; x.font = '400 78px "Great Vibes"'; x.fillText('With love & blessings', W / 2, H - 150);
     }
   });
@@ -155,7 +162,7 @@ function World({ lite }) {
     const inner = canvasTex(256, 256, (x) => { const g = x.createLinearGradient(0, 0, 256, 256); g.addColorStop(0, '#7a1224'); g.addColorStop(1, '#3a0812'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); x.strokeStyle = '#d9ac4a'; x.lineWidth = 6; x.strokeRect(12, 12, 232, 232); });
     const back = new THREE.MeshStandardMaterial({ map: inner, roughness: .6, transparent: true });
     const edge = new THREE.MeshStandardMaterial({ color: '#d9ac4a', metalness: .8, roughness: .35, transparent: true });
-    const rt = ropeTex(), C = new THREE.MeshStandardMaterial({ map: cover, roughness: .5, transparent: true });
+    const rt = ropeTex(), C = new THREE.MeshBasicMaterial({ map: cover, transparent: true, toneMapped: false }); // unlit + no tone mapping: the photo is shown exactly as in the file
     const rope = new THREE.MeshStandardMaterial({ map: rt, bumpMap: rt, bumpScale: 3, metalness: .45, roughness: .4, emissive: '#ffffff', emissiveMap: rt, emissiveIntensity: .28, transparent: true, side: THREE.DoubleSide });
     const sh = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .3, depthWrite: false });
     const disc = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: true, transparent: true });
@@ -198,15 +205,22 @@ function World({ lite }) {
     ang.current = damp(ang.current, raw + (near - raw) * mg, 4.5, dt); S.active = ((Math.round(ang.current / STEP) % N) + N) % N;
     const cs = Math.min(1, (k * (tz - R) * .85) / CW);
     ref.ring.position.y = LIFT; ref.ring.visible = bloom > .01; ot.current = damp(ot.current, S.sel >= 0 ? 1 : 0, 4, dt); ref.ring.scale.setScalar(lerp(1, .8, ot.current));
+    // phones are narrow: pull the side cards in so they peek out faintly at the screen edges instead of sitting off-screen
+    const xk = Math.min(1, (.76 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * asp * tz * 1.13) / R);
     cardRefs.current.forEach((g, i) => {
-      const a = i * STEP - ang.current, f = (Math.cos(a) + 1) / 2, e = ss(p, T.bloom[0] + i * .02, T.bloom[1]), rr = R * e; // each card slides out from behind the cover, one after another
-      g.position.set(Math.sin(a) * rr, Math.sin(t * .9 + i * 1.3) * .05, Math.cos(a) * rr - .5 * (1 - e)); g.rotation.set(-.42 * e, a, 0, 'YXZ'); g.scale.setScalar(Math.max(.001, (.5 + .5 * f ** 3) * e * cs * CARD_K));
+      const a = i * STEP - ang.current, f = (Math.cos(a) + 1) / 2, e = ss(p, T.bloom[0] + i * .02, T.bloom[1]), rr = R * e, side = 1 - f; // each card slides out from behind the cover, one after another
+      // the card in front is unchanged; the others turn a little towards the viewer, rise slightly above the couple medallion and are drawn very light
+      g.position.set(Math.sin(a) * rr * xk, Math.sin(t * .9 + i * 1.3) * .05 + .75 * side * side * e, Math.cos(a) * rr - .5 * (1 - e));
+      g.rotation.set(-.42 * e, Math.sin(a) * .85, 0, 'YXZ'); g.scale.setScalar(Math.max(.001, (.5 + .5 * f ** 3) * e * cs * CARD_K));
+      const op = lerp(SIDE_A, 1, ss(f, .8, .99)), full = op > .995;
+      if (!g.userData.m) { g.userData.m = []; g.traverse((o) => o.isMesh && g.userData.m.push(o.material)); }
+      g.userData.m.forEach((mt) => { mt.opacity = op; mt.transparent = !full; mt.depthWrite = full; });
     });
   });
 
   const tap = (i) => (e) => { e.stopPropagation(); if (e.delta > 6) return; S.openCard(i); };
   const gold = <meshPhysicalMaterial color="#e2b650" emissive="#4a3208" emissiveIntensity={.7} metalness={1} roughness={.22} clearcoat={.6} />;
-  const face = (tx) => <meshPhysicalMaterial map={tx} bumpMap={tx} bumpScale={1.5} emissiveMap={tx} emissive="#ffffff" emissiveIntensity={.4} roughness={.5} clearcoat={.5} clearcoatRoughness={.35} />;
+  const face = (tx) => <meshBasicMaterial map={tx} toneMapped={false} />; // no bump / glow / clearcoat on the text
   return (
     <>
       <mesh position={[0, 0, -14]}><planeGeometry args={[80, 50]} /><meshBasicMaterial map={m.bg} toneMapped={false} /></mesh>
@@ -233,8 +247,8 @@ function World({ lite }) {
         <mesh position={[0, 0, -.5]}><planeGeometry args={[6, 6]} /><meshBasicMaterial map={m.glow} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>
         <mesh><torusGeometry args={[1, .09, 24, 96]} />{gold}</mesh>
         <mesh rotation-x={Math.PI / 2}><cylinderGeometry args={[.98, .98, .07, 64]} />{gold}</mesh>
-        <mesh position-z={.04}><circleGeometry args={[.97, 64]} /><meshStandardMaterial map={couple} roughness={.4} /></mesh>
-        <mesh position-z={-.04} rotation-y={Math.PI}><circleGeometry args={[.97, 64]} /><meshStandardMaterial map={couple} roughness={.4} /></mesh>
+        <mesh position-z={.04}><circleGeometry args={[.97, 64]} /><meshBasicMaterial map={couple} toneMapped={false} /></mesh>
+        <mesh position-z={-.04} rotation-y={Math.PI}><circleGeometry args={[.97, 64]} /><meshBasicMaterial map={couple} toneMapped={false} /></mesh>
       </group>
       <group ref={(g) => (r.current.ring = g)}>
         {cards && CARDS.map((d, i) => (
@@ -259,7 +273,7 @@ export default function Scene({ lite }) {
         <Lightformer form="ring" intensity={2} color="#ffffff" position={[5, 2, -4]} scale={4} />
       </Environment>
       <World lite={lite} />
-      {!lite && (<EffectComposer multisampling={0}><Bloom mipmapBlur luminanceThreshold={.95} intensity={.35} /><Vignette offset={.3} darkness={.7} /></EffectComposer>)}
+      {!lite && (<EffectComposer multisampling={4}><Bloom mipmapBlur luminanceThreshold={.95} intensity={.35} /><Vignette offset={.3} darkness={.7} /></EffectComposer>)}
     </>
   );
 }
